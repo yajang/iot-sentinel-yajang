@@ -1,14 +1,62 @@
-# Welcome to your Lovable project
+# Iot Sentinel Yajang
+
+나는 고등학교 컴퓨터 동아리에서 정보보안을 주제로 개인 프로젝트를 진행하고 있다.
+
+프로젝트 주제는 'AI 기반 IoT 이상행동 탐지 시스템'이다.
+
+IoT 기기의 평소 통신 패턴을 분석하고, 평소와 다른 비정상적인 행동을 탐지하여 사용자에게 알려주는 웹 애플리케이션을 개발하고 싶다.
+
+나는 프로그래밍 초보자이므로 코드 구조를 단순하게 만들고, Replit에서 바로 실행할 수 있도록 구현해 줘.
+
+실제 IoT 기기를 연결하거나 해킹하지 않고 가상의 IoT 기기와 데이터를 이용한 안전한 시뮬레이션으로 제작해 줘.
+
+[1. 프로젝트 전체 구성]
+
+웹 브라우저에서 실행되는 IoT 보안 관제 대시보드를 제작한다. 전체 디자인은 전문적인 사이버 보안 관제 시스템처럼 만들어 줘. 어두운 남색과 검정색을 기본으로 하고, 정상은 초록색, 주의는 노란색, 위험은 빨간색으로 구분한다. 모든 화면의 텍스트는 한국어로 작성한다.
+
+[2. 핵심 기능 ① 가상 IoT 기기 및 통신 데이터 생성]
+
+다음과 같은 가상 IoT 기기를 생성한다: 스마트 전구, CCTV, 로봇청소기, 스마트 도어락, 스마트 냉장고.
+
+각 기기에는 기기 이름, 현재 통신 횟수, 평소 평균 통신 횟수, 접속 서버, 현재 보안 상태가 있어야 한다. 기기별로 서로 다른 정상 통신 패턴을 설정하고 가상의 통신 데이터를 생성한다.
+
+[3. 핵심 기능 ② 이상행동 탐지]
+
+기기의 평소 행동과 현재 행동을 비교하여 이상행동을 탐지한다. 평소보다 통신 횟수가 급격히 증가하는 상황, 등록되지 않은 새로운 서버에 접속하는 상황, 평소와 다른 시간대에 통신하는 상황을 구현한다. 초기 버전에서는 규칙 기반 탐지 방식을 사용한다. 각 탐지 조건을 사용자가 직접 변경할 수 있도록 만들어 줘. 이상행동이 발견되면 해당 기기의 상태를 주의 또는 위험으로 변경하고, 탐지 이유를 구체적으로 표시한다. 실제 공격 여부를 확정하는 것이 아니라 의심스러운 행동을 탐지하는 시뮬레이션이라는 점을 명시한다.
+
+[4. 핵심 기능 ③ 위험도 분석 및 시각화]
+
+메인 대시보드에 전체 IoT 기기 수, 정상 기기 수, 주의 기기 수, 위험 기기 수, 기기별 통신량 그래프, 시간에 따른 통신량 변화 그래프, 이상행동 탐지 기록을 표시한다. 기기별 상태를 직관적으로 확인할 수 있도록 카드 형태로 구성한다.
+
+[5. 핵심 기능 ④ 탐지 결과 설명 및 테스트]
+
+정상 상황 실행 버튼, 이상 상황 실행 버튼, 초기화 버튼을 구현한다. 이상 상황 실행 버튼을 누르면 일부 기기의 통신량이 급격히 증가하거나 새로운 서버에 접속하도록 데이터를 변경한다. 데이터가 변경되면 탐지 시스템이 자동으로 다시 분석하고 결과를 화면에 반영한다. 탐지 결과에는 이상행동이 발생한 기기, 탐지된 이상행동의 종류, 이상행동으로 판단한 이유, 위험도, 권장 대응 방법을 표시한다.
+
+[6. AI 기능 관련 조건]
+
+기본 기능은 규칙 기반 탐지로 먼저 완성한다. 이후 확장할 수 있도록 이상행동의 원인과 대응 방법을 자연어로 설명하는 AI 분석 기능을 고려해 구조를 설계한다. 외부 API 키나 유료 서비스 없이 기본 기능이 모두 작동해야 한다. 실제 AI 모델을 연결하지 않은 상태에서 AI가 분석했다고 표시하지 않는다.
+
+[7. 기술 및 개발 조건]
+
+Replit에서 바로 실행 가능한 웹 애플리케이션으로 제작한다. HTML, CSS, JavaScript 등 이해하기 쉬운 기술을 우선 사용한다. 필요 이상의 복잡한 라이브러리는 사용하지 않는다. 모든 버튼과 기능이 실제로 작동하도록 구현한다. 화면 크기에 따라 레이아웃이 깨지지 않도록 한다. 새로고침이나 초기화 후에도 기본 데이터가 정상적으로 표시되도록 한다. 오류가 발생하지 않는지 직접 점검한다.
+
+[8. 완성 후 설명]
+
+프로그램 제작이 끝나면 전체 프로그램의 작동 원리, 각 파일의 역할, 이상행동을 탐지하는 기준, 정상 상황과 이상 상황을 테스트하는 방법, 사용자가 직접 수정할 수 있는 부분, 향후 머신러닝이나 생성형 AI를 추가하는 방법을 설명해 줘.
+
+우선 위의 핵심 기능 4가지를 모두 포함한 작동 가능한 첫 번째 버전을 완성해 줘. 기능을 생략하거나 버튼만 만들어 놓고 실제 작동하지 않게 하지 말아 줘. 구현이 어려운 기능이 있다면 그 사실을 설명하고 가능한 대안을 제시해 줘.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://iot-sentinel-yajang.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/18eddf55-8ba5-58f6-8a7b-d31649aa02ea).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +68,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
